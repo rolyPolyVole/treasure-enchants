@@ -4,11 +4,13 @@ import com.google.common.collect.ImmutableList
 import dev.rolypolyvole.treasureenchants.config.ModConfig
 import dev.rolypolyvole.treasureenchants.mixin.LootTableBuilderAccessor
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.storage.loot.LootPool
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem
 import net.minecraft.world.level.storage.loot.entries.LootItem
+import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction
 import net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
@@ -38,6 +40,10 @@ object LootGenerateEvent {
                         .apply(SetEnchantmentsFunction.Builder().apply {
                             enchantments.forEach { (enchant, level) -> withEnchantment(enchant, ContextIntProviders.exactly(level)) }
                         })
+                        .apply(SetComponentsFunction.setComponent(DataComponents.CUSTOM_DATA, TreasureBooks.marker))
+                        .apply(SetComponentsFunction.setComponent(DataComponents.ITEM_NAME, TreasureBooks.name()))
+                        .apply(SetComponentsFunction.setComponent(DataComponents.TOOLTIP_DISPLAY, TreasureBooks.tooltipDisplay))
+                        .apply(SetComponentsFunction.setComponent(DataComponents.LORE, TreasureBooks.lore(enchantments)))
                     )
                     .add(EmptyLootItem.emptyItem().setWeight(1000 - weight))
 

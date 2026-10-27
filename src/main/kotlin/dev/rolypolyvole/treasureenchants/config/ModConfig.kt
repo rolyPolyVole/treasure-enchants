@@ -6,6 +6,7 @@ import com.google.gson.JsonParseException
 import dev.rolypolyvole.treasureenchants.TreasureEnchantsMod
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.core.registries.Registries
+import net.minecraft.network.chat.TextColor
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.MinecraftServer
 import net.minecraft.world.level.storage.loot.LootTable
@@ -64,6 +65,12 @@ object ModConfig {
     fun validateConfig(server: MinecraftServer) {
         val lootTables = server.reloadableRegistries().lookup().lookupOrThrow(Registries.LOOT_TABLE)
         val enchantRegistry = server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+
+        mapOf("bookNameColor" to config.bookNameColor, "bookEnchantmentColor" to config.bookEnchantmentColor).forEach { (key, color) ->
+            TextColor.parseColor(color.orEmpty()).ifError {
+                TreasureEnchantsMod.LOGGER.error("Invalid configuration detected at $key: ${it.message()}, using the default color")
+            }
+        }
 
         for ((index, data) in config.enchants.orEmpty().withIndex()) {
             val problems = mutableListOf<String>()

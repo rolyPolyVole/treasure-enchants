@@ -14,9 +14,13 @@
             }
         ],
         "anvilCostLimit": "For those who have skill issues and can't use an anvil properly, you can raise the max level cap",
+        "bookNameColor": "Color of the treasure book's name, either a color name like light_purple or a hex code like #FF55FF",
+        "bookEnchantmentColor": "Color of the enchantments listed on the treasure book, either a color name like red or a hex code like #FF5555",
         "other": "For custom loot tables or enchantments, the datapack or mod namespace must be present, e.g. cool-mod:dragon_slayer"
     },
     "anvilCostLimit": 40,
+    "bookNameColor": "light_purple",
+    "bookEnchantmentColor": "red",
     "enchants": [
         {
             "lootKey": "chests/simple_dungeon",
