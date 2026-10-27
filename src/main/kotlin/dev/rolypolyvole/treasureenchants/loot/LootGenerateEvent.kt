@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.loot.v3.LootTableEvents
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.Rarity
 import net.minecraft.world.level.storage.loot.LootPool
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem
 import net.minecraft.world.level.storage.loot.entries.LootItem
@@ -32,19 +33,23 @@ object LootGenerateEvent {
                 val weight = (it.chance.coerceAtMost(100.0) * 10).roundToInt()
                 val quality = (it.luckFactor * 10).roundToInt()
 
+                val book = LootItem.lootTableItem(Items.ENCHANTED_BOOK)
+                    .setWeight(weight)
+                    .setQuality(quality)
+                    .apply(SetEnchantmentsFunction.Builder().apply {
+                        enchantments.forEach { (enchant, level) -> withEnchantment(enchant, ContextIntProviders.exactly(level)) }
+                    })
+
+                if (TreasureTooltips.hasTreasure(enchantments)) {
+                    book.apply(SetComponentsFunction.setComponent(DataComponents.CUSTOM_DATA, TreasureTooltips.marker))
+                    book.apply(SetComponentsFunction.setComponent(DataComponents.TOOLTIP_DISPLAY, TreasureTooltips.tooltipDisplay(DataComponents.STORED_ENCHANTMENTS)))
+                    book.apply(SetComponentsFunction.setComponent(DataComponents.LORE, TreasureTooltips.lore(enchantments)))
+                    book.apply(SetComponentsFunction.setComponent(DataComponents.RARITY, Rarity.EPIC))
+                }
+
                 val pool = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .add(LootItem.lootTableItem(Items.ENCHANTED_BOOK)
-                        .setWeight(weight)
-                        .setQuality(quality)
-                        .apply(SetEnchantmentsFunction.Builder().apply {
-                            enchantments.forEach { (enchant, level) -> withEnchantment(enchant, ContextIntProviders.exactly(level)) }
-                        })
-                        .apply(SetComponentsFunction.setComponent(DataComponents.CUSTOM_DATA, TreasureBooks.marker))
-                        .apply(SetComponentsFunction.setComponent(DataComponents.ITEM_NAME, TreasureBooks.name()))
-                        .apply(SetComponentsFunction.setComponent(DataComponents.TOOLTIP_DISPLAY, TreasureBooks.tooltipDisplay))
-                        .apply(SetComponentsFunction.setComponent(DataComponents.LORE, TreasureBooks.lore(enchantments)))
-                    )
+                    .add(book)
                     .add(EmptyLootItem.emptyItem().setWeight(1000 - weight))
 
                 val accessor = builder as LootTableBuilderAccessor

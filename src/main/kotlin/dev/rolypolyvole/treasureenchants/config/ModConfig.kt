@@ -66,10 +66,8 @@ object ModConfig {
         val lootTables = server.reloadableRegistries().lookup().lookupOrThrow(Registries.LOOT_TABLE)
         val enchantRegistry = server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
 
-        mapOf("bookNameColor" to config.bookNameColor, "bookEnchantmentColor" to config.bookEnchantmentColor).forEach { (key, color) ->
-            TextColor.parseColor(color.orEmpty()).ifError {
-                TreasureEnchantsMod.LOGGER.error("Invalid configuration detected at $key: ${it.message()}, using the default color")
-            }
+        TextColor.parseColor(config.treasureEnchantmentColor.orEmpty()).ifError {
+            TreasureEnchantsMod.LOGGER.error("Invalid configuration detected at treasureEnchantmentColor: ${it.message()}, using the default color")
         }
 
         for ((index, data) in config.enchants.orEmpty().withIndex()) {

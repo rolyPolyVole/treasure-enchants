@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.rolypolyvole.treasureenchants.config.ModConfig;
-import dev.rolypolyvole.treasureenchants.loot.TreasureBooks;
+import dev.rolypolyvole.treasureenchants.loot.TreasureTooltips;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
 import net.minecraft.world.inventory.AnvilMenu;
@@ -36,7 +36,7 @@ public abstract class AnvilMenuMixin {
     }
 
     @ModifyArg(method = "createResult", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ResultContainer;setItem(ILnet/minecraft/world/item/ItemStack;)V"), index = 1)
-    private ItemStack refreshTreasureBook(ItemStack result) {
-        return TreasureBooks.INSTANCE.refresh(result);
+    private ItemStack refreshTreasureTooltip(ItemStack result) {
+        return TreasureTooltips.INSTANCE.refresh(result);
     }
 }
