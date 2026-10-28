@@ -26,7 +26,7 @@
 
         {
             "lootKey": "chests/jungle_temple",
-            "chance": 15.0, "luckFactor": 0.5,
+            "chance": 5.0, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "smite", "level": 6 } ]
         },
 
