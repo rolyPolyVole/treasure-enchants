@@ -12,6 +12,6 @@ public abstract class GrindstoneMenuMixin {
 
     @ModifyReturnValue(method = "computeResult", at = @At("RETURN"))
     private ItemStack refreshTreasureRarity(ItemStack result) {
-        return TreasureBooks.INSTANCE.refreshRarity(result);
+        return TreasureBooks.INSTANCE.updateRarity(result);
     }
 }

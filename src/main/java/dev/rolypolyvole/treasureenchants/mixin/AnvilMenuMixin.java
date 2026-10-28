@@ -37,6 +37,6 @@ public abstract class AnvilMenuMixin {
 
     @ModifyArg(method = "createResult", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ResultContainer;setItem(ILnet/minecraft/world/item/ItemStack;)V"), index = 1)
     private ItemStack refreshTreasureRarity(ItemStack result) {
-        return TreasureBooks.INSTANCE.refreshRarity(result);
+        return TreasureBooks.INSTANCE.updateRarity(result);
     }
 }

@@ -15,7 +15,7 @@ object TreasureBooks {
         }
     }
 
-    fun refreshRarity(stack: ItemStack): ItemStack {
+    fun updateRarity(stack: ItemStack): ItemStack {
         if (!stack.`is`(Items.ENCHANTED_BOOK) && !stack.`is`(Items.BOOK)) return stack
 
         val enchantments = stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY).entrySet().associate { it.key to it.intValue }
