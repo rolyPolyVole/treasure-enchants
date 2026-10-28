@@ -40,10 +40,7 @@ object LootGenerateEvent {
                         enchantments.forEach { (enchant, level) -> withEnchantment(enchant, ContextIntProviders.exactly(level)) }
                     })
 
-                if (TreasureTooltips.hasTreasure(enchantments)) {
-                    book.apply(SetComponentsFunction.setComponent(DataComponents.CUSTOM_DATA, TreasureTooltips.marker))
-                    book.apply(SetComponentsFunction.setComponent(DataComponents.TOOLTIP_DISPLAY, TreasureTooltips.tooltipDisplay(DataComponents.STORED_ENCHANTMENTS)))
-                    book.apply(SetComponentsFunction.setComponent(DataComponents.LORE, TreasureTooltips.lore(enchantments)))
+                if (TreasureBooks.isTreasure(enchantments)) {
                     book.apply(SetComponentsFunction.setComponent(DataComponents.RARITY, Rarity.EPIC))
                 }
 

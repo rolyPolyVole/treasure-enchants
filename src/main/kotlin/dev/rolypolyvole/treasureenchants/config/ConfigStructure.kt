@@ -8,7 +8,6 @@ import net.minecraft.world.level.storage.loot.LootTable
 
 data class TreasureEnchantsConfig(
     val anvilCostLimit: Int = 60,
-    val treasureEnchantmentColor: String = "red",
     val enchants: List<EnchantmentLootData> = listOf()
 )
 

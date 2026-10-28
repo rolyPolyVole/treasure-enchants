@@ -14,11 +14,9 @@
             }
         ],
         "anvilCostLimit": "For those who have skill issues and can't use an anvil properly, you can raise the max level cap",
-        "treasureEnchantmentColor": "Color of treasure enchantments in item tooltips, either a color name like red or a hex code like #FF5555",
         "other": "For custom loot tables or enchantments, the datapack or mod namespace must be present, e.g. cool-mod:dragon_slayer"
     },
     "anvilCostLimit": 40,
-    "treasureEnchantmentColor": "red",
     "enchants": [
         {
             "lootKey": "chests/simple_dungeon",
