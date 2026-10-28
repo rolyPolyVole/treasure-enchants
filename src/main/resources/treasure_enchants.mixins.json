@@ -4,10 +4,10 @@
     "package": "dev.rolypolyvole.treasureenchants.mixin",
     "compatibilityLevel": "JAVA_25",
     "mixins": [
-        "AnvilMenuMixin",
-        "BrushableBlockEntityMixin",
-        "GrindstoneMenuMixin",
-        "LootTableBuilderAccessor"
+        "gui.AnvilMenuMixin",
+        "archaeology.BrushableBlockEntityMixin",
+        "gui.GrindstoneMenuMixin",
+        "accessor.LootTableBuilderAccessor"
     ],
     "injectors": {
         "defaultRequire": 1

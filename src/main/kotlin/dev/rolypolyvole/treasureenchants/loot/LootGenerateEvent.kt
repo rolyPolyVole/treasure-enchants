@@ -2,7 +2,7 @@ package dev.rolypolyvole.treasureenchants.loot
 
 import com.google.common.collect.ImmutableList
 import dev.rolypolyvole.treasureenchants.config.ModConfig
-import dev.rolypolyvole.treasureenchants.mixin.LootTableBuilderAccessor
+import dev.rolypolyvole.treasureenchants.mixin.accessor.LootTableBuilderAccessor
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries

@@ -1,4 +1,4 @@
-package dev.rolypolyvole.treasureenchants.mixin;
+package dev.rolypolyvole.treasureenchants.mixin.accessor;
 
 import com.google.common.collect.ImmutableList;
 import net.minecraft.util.context.ContextKeySet;

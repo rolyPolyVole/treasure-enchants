@@ -1,4 +1,4 @@
-package dev.rolypolyvole.treasureenchants.mixin;
+package dev.rolypolyvole.treasureenchants.mixin.gui;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.rolypolyvole.treasureenchants.loot.TreasureBooks;

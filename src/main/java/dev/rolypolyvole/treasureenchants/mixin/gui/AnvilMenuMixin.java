@@ -1,4 +1,4 @@
-package dev.rolypolyvole.treasureenchants.mixin;
+package dev.rolypolyvole.treasureenchants.mixin.gui;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

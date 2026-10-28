@@ -1,4 +1,4 @@
-package dev.rolypolyvole.treasureenchants.mixin;
+package dev.rolypolyvole.treasureenchants.mixin.archaeology;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import dev.rolypolyvole.treasureenchants.config.ModConfig;
