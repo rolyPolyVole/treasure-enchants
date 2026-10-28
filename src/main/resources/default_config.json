@@ -1,21 +1,4 @@
 {
-    "comments": {
-        "lootKey": "The resource location of the loot table (minecraft: namespace is optional)",
-        "chance": "Percentage chance of the book appearing, can be a decimal, and must be greater than 0",
-        "luckFactor": "Increases chance by luckFactor * luck, where luck is the player's luck level + their Luck of the Sea enchant",
-        "enchantments": [
-            {
-                "enchantKey": "The resource location of the enchantment (minecraft: namespace is optional)",
-                "level": "The level of the enchantment, cannot be less than 1"
-            },
-            {
-                "enchantKey": "You can add multiple enchants on one book, including incompatible ones",
-                "level": 5
-            }
-        ],
-        "anvilCostLimit": "For those who have skill issues and can't use an anvil properly, you can raise the max level cap",
-        "other": "For custom loot tables or enchantments, the datapack or mod namespace must be present, e.g. cool-mod:dragon_slayer"
-    },
     "anvilCostLimit": 40,
     "enchants": [
         {
