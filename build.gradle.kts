@@ -1,6 +1,7 @@
 plugins {
     kotlin("jvm") version "2.5.0"
     id("net.fabricmc.fabric-loom") version "1.20-SNAPSHOT"
+    id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
 version = providers.exec {
@@ -39,5 +40,34 @@ tasks.processResources {
 tasks.jar {
     from("LICENSE.txt") {
         rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+val supportedMinecraftVersions = listOf("26.4", "26.4.1")
+
+publishMods {
+    file.set(tasks.jar.flatMap { it.archiveFile })
+    changelog.set(providers.gradleProperty("changelog"))
+    type.set(STABLE)
+    modLoaders.add("fabric")
+    dryRun.set(!providers.gradleProperty("modrinth_token").isPresent || !providers.gradleProperty("curseforge_token").isPresent)
+
+    modrinth {
+        projectId.set("hPeJKA4P")
+        accessToken.set(providers.gradleProperty("modrinth_token"))
+        displayName.set("Treasure Enchants ${project.version.toString().substringBefore("+")}")
+        minecraftVersions.addAll(supportedMinecraftVersions)
+        requires("fabric-api")
+        requires("fabric-language-kotlin")
+    }
+
+    curseforge {
+        projectId.set("1790392")
+        accessToken.set(providers.gradleProperty("curseforge_token"))
+        displayName.set(file.map { it.asFile.name })
+        minecraftVersions.addAll(supportedMinecraftVersions)
+        client.set(true)
+        server.set(true)
+        requires("fabric-api", "fabric-language-kotlin")
     }
 }
