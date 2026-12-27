@@ -11,7 +11,7 @@ The mod functions as a server-side only mod, but also works for singleplayer.
 
 The books and where they can be found are 100% customisable.<br />Here are some examples from the default config:
 
-| Enchanted Book          | Found In                | Chance |
+| Enchantment             | Found In                | Chance |
 |-------------------------|-------------------------|--------|
 | Sharpness VI            | End City chests         | 2.5%   |
 | Power VI                | Woodland Mansion chests | 12.5%  |
@@ -26,7 +26,7 @@ The book is added to the original loot, so the original loot is not affected. On
 
 ---
 
-| Found In                   | Enchanted Book          | Chance |
+| Found In                   | Enchantment             | Chance |
 |----------------------------|-------------------------|--------|
 | Mineshaft chests           | Efficiency VI           | 1.0%   |
 | Stronghold Library chests  | Efficiency VI           | 5.0%   |
