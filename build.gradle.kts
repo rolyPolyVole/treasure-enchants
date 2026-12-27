@@ -56,6 +56,7 @@ publishMods {
         projectId.set("hPeJKA4P")
         accessToken.set(providers.gradleProperty("modrinth_token"))
         displayName.set("Treasure Enchants ${project.version.toString().substringBefore("+")}")
+        projectDescription.set(providers.fileContents(layout.projectDirectory.file("README.md")).asText)
         minecraftVersions.addAll(supportedMinecraftVersions)
         requires("fabric-api")
         requires("fabric-language-kotlin")
