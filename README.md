@@ -14,12 +14,12 @@ The books and where they can be found are 100% customisable.<br />Here are some 
 | Enchanted Book          | Found In                | Chance |
 |-------------------------|-------------------------|--------|
 | Sharpness VI            | End City chests         | 2.5%   |
-| Power VI                | Woodland Mansion chests | 5.0%   |
-| Protection V            | Ancient City chests     | 1.5%   |
+| Power VI                | Woodland Mansion chests | 12.5%  |
+| Swift Sneak IV          | Warden drop             | 8.5%   |
 | Impaling VI             | Elder Guardian drop     | 3.0%   |
-| Multishot & Piercing IV | Pillager Outpost chests | 0.5%   |
+| Multishot & Piercing IV | Pillager Outpost chests | 2.5%   |
 
-The book is added to the original loot, so the original loot is not affected.
+The book is added to the original loot, so the original loot is not affected. Only when fishing or brushing blocks, the book replaces the original item.
 
 <details>
 <summary>Full default list</summary>
@@ -28,35 +28,21 @@ The book is added to the original loot, so the original loot is not affected.
 
 | Found In                   | Enchanted Book          | Chance |
 |----------------------------|-------------------------|--------|
-| Dungeon chests             | Unbreaking IV           | 2.5%   |
-| Mineshaft chests           | Efficiency VI           | 0.5%   |
-| Desert Pyramid chests      | Smite VI                | 2.0%   |
-|                            | Thorns IV               | 2.0%   |
-| Jungle Temple chests       | Smite VI                | 15.0%  |
-| Igloo chests               | Frost Walker III        | 1.0%   |
-| Pillager Outpost chests    | Quick Charge IV         | 2.5%   |
-|                            | Multishot & Piercing IV | 0.5%   |
-| Woodland Mansion chests    | Power VI                | 5.0%   |
-|                            | Infinity & Mending      | 2.5%   |
-| Buried Treasure chests     | Looting IV              | 1.0%   |
-| Ocean Ruin chests          | Luck of the Sea VI      | 0.1%   |
-|                            | Lure IV                 | 0.1%   |
-| Fishing (treasure catches) | Luck of the Sea VI      | 2.0%   |
-|                            | Lure IV                 | 2.0%   |
-| Stronghold Library chests  | Protection V            | 5.0%   |
-|                            | Efficiency VI           | 5.0%   |
-| Ancient City chests        | Protection V            | 1.5%   |
-| Ancient City ice box       | Frost Walker III        | 1.0%   |
-| Ruined Portal chests       | Fire Protection V       | 0.5%   |
-| Nether Fortress chests     | Fire Protection V       | 1.5%   |
-| Bastion Treasure chests    | Sharpness VI            | 1.0%   |
-| Other Bastion chests       | Soul Speed IV           | 0.5%   |
+| Mineshaft chests           | Efficiency VI           | 1.0%   |
+| Stronghold Library chests  | Efficiency VI           | 5.0%   |
+| Woodland Mansion chests    | Power VI                | 12.5%  |
+| Pillager Outpost chests    | Quick Charge IV         | 3.5%   |
+|                            | Multishot & Piercing IV | 2.5%   |
+| Nether Fortress chests     | Looting IV              | 1.5%   |
+| Bastion Treasure chests    | Sharpness VI            | 3.5%   |
 | End City chests            | Sharpness VI            | 2.5%   |
 |                            | Feather Falling V       | 2.5%   |
-|                            | Fortune IV              | 1.0%   |
+| Ominous Vaults             | Density VI              | 2.5%   |
 | Elder Guardian drop        | Impaling VI             | 3.0%   |
-|                            | Riptide IV              | 1.0%   |
-| Warden drop                | Swift Sneak IV          | 5.0%   |
+|                            | Riptide IV              | 3.0%   |
+| Warden drop                | Swift Sneak IV          | 8.5%   |
+| Fishing (treasure catches) | Luck of the Sea IV      | 1.5%   |
+|                            | Lure IV                 | 1.5%   |
 
 ---
 
@@ -86,9 +72,9 @@ The config is generated at `config/treasure_enchants.json`. All values can be up
             "enchantments": [ { "enchantKey": "sharpness", "level": 6 } ]
         },
         {
-            "lootKey": "chests/woodland_mansion",
+            "lootKey": "chests/pillager_outpost",
             "chance": 2.5, "luckFactor": 0.5,
-            "enchantments": [ { "enchantKey": "infinity", "level": 1 }, { "enchantKey": "mending", "level": 1 } ]
+            "enchantments": [ { "enchantKey": "multishot", "level": 1 }, { "enchantKey": "piercing", "level": 4 } ]
         }
     ]
 }
