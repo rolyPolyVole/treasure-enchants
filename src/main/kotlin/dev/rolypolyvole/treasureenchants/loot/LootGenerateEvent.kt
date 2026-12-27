@@ -51,12 +51,21 @@ object LootGenerateEvent {
 
                 val accessor = builder as LootTableBuilderAccessor
 
-                // For archaeology loot (brushing gravel), move the pool into index 0, because it only takes the first item
-                if (accessor.paramSet == LootContextParamSets.ARCHAEOLOGY) {
+                // For archaeology (brushing gravel) and fishing loot, move the pool into index 0, because only the first item is kept
+                if (accessor.paramSet == LootContextParamSets.ARCHAEOLOGY || accessor.paramSet == LootContextParamSets.FISHING) {
                     accessor.pools = ImmutableList.builder<LootPool>().add(pool.build()).addAll(accessor.pools.build())
                 } else {
                     builder.withPool(pool)
                 }
+            }
+        }
+
+        LootTableEvents.MODIFY_DROPS.register { holder, _, drops ->
+            val key = holder.unwrapKey().orElse(null) ?: return@register
+            if (key !in ModConfig.lootMap || holder.value().paramSet != LootContextParamSets.FISHING) return@register
+
+            if (drops.size > 1 && drops.first().`is`(Items.ENCHANTED_BOOK)) {
+                drops.subList(1, drops.size).clear()
             }
         }
     }
