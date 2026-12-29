@@ -3,53 +3,53 @@
     "enchants": [
         {
             "lootKey": "chests/abandoned_mineshaft",
-            "chance": 1.0, "luckFactor": 0.1,
+            "chance": 1.5, "luckFactor": 0.1,
             "enchantments": [ { "enchantKey": "efficiency", "level": 6 } ]
         },
 
         {
             "lootKey": "chests/stronghold_library",
-            "chance": 5.0, "luckFactor": 0.5,
+            "chance": 8.5, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "efficiency", "level": 6 } ]
         },
 
         {
             "lootKey": "chests/woodland_mansion",
-            "chance": 12.5, "luckFactor": 0.5,
+            "chance": 17.5, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "power", "level": 6 } ]
         },
 
         {
             "lootKey": "chests/pillager_outpost",
-            "chance": 3.5, "luckFactor": 0.5,
+            "chance": 7.0, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "quick_charge", "level": 4 } ]
         },
         {
             "lootKey": "chests/pillager_outpost",
-            "chance": 2.5, "luckFactor": 0.5,
+            "chance": 5.0, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "multishot", "level": 1 }, { "enchantKey": "piercing", "level": 4 } ]
         },
 
         {
             "lootKey": "chests/nether_bridge",
-            "chance": 1.5, "luckFactor": 0.5,
+            "chance": 2.5, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "looting", "level": 4 } ]
         },
 
         {
             "lootKey": "chests/bastion_treasure",
-            "chance": 3.5, "luckFactor": 0.5,
+            "chance": 7.0, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "sharpness", "level": 6 } ]
         },
 
         {
             "lootKey": "chests/end_city_treasure",
-            "chance": 2.5, "luckFactor": 0.5,
+            "chance": 4.0, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "sharpness", "level": 6 } ]
         },
         {
             "lootKey": "chests/end_city_treasure",
-            "chance": 2.5, "luckFactor": 0.5,
+            "chance": 4.0, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "feather_falling", "level": 5 } ]
         },
 
@@ -61,18 +61,18 @@
 
         {
             "lootKey": "entities/elder_guardian",
-            "chance": 3.0, "luckFactor": 0.5,
+            "chance": 12.5, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "impaling", "level": 6 } ]
         },
         {
             "lootKey": "entities/elder_guardian",
-            "chance": 3.0, "luckFactor": 0.5,
+            "chance": 12.5, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "riptide", "level": 4 } ]
         },
 
         {
             "lootKey": "entities/warden",
-            "chance": 8.5, "luckFactor": 0.5,
+            "chance": 50.0, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "swift_sneak", "level": 4 } ]
         },
 
