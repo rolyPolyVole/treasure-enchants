@@ -12,6 +12,11 @@
             "chance": 8.5, "luckFactor": 0.5,
             "enchantments": [ { "enchantKey": "efficiency", "level": 6 } ]
         },
+        {
+            "lootKey": "chests/stronghold_crossing",
+            "chance": 5.0, "luckFactor": 0.5,
+            "enchantments": [ { "enchantKey": "efficiency", "level": 6 } ]
+        },
 
         {
             "lootKey": "chests/woodland_mansion",
