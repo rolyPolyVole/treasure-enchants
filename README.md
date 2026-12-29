@@ -69,12 +69,12 @@ The config is generated at `config/treasure_enchants.json`. All values can be up
     "enchants": [
         {
             "lootKey": "chests/end_city_treasure",
-            "chance": 4.0, "luckFactor": 0.5,
+            "chance": 4.0, "luckFactor": 1.0,
             "enchantments": [ { "enchantKey": "sharpness", "level": 6 } ]
         },
         {
             "lootKey": "chests/pillager_outpost",
-            "chance": 5.0, "luckFactor": 0.5,
+            "chance": 5.0, "luckFactor": 1.0,
             "enchantments": [ { "enchantKey": "multishot", "level": 1 }, { "enchantKey": "piercing", "level": 4 } ]
         }
     ]
